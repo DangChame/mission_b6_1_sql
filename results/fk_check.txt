@@ -1,0 +1,2 @@
+INSERT INTO rental (member_id, book_id, rented_at, due_at, status) VALUES (999, 1, '2026-12-22', '2027-01-05', 'rented');
+Runtime error near line 2: FOREIGN KEY constraint failed (19)

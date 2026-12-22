@@ -1,0 +1,20 @@
+-- [Q09] 집계: 회원별 대여 횟수 확인 (대여가 없는 회원은 0)
+SELECT m.name, COUNT(r.id) AS rental_count
+FROM member m
+LEFT JOIN rental r ON r.member_id = m.id
+GROUP BY m.id, m.name
+ORDER BY rental_count DESC, m.id;
+
+----- 실행 결과 -----
+name    rental_count
+------  ------------
+김민준  5           
+이서연  3           
+박도윤  3           
+최지우  2           
+정하준  2           
+강수아  2           
+조은우  2           
+윤지아  1           
+장시우  0           
+임하린  0           

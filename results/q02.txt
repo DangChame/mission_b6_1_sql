@@ -1,0 +1,12 @@
+-- [Q02] 기본 조회: 가장 최근에 가입한 회원 3명 확인
+SELECT name, joined_at
+FROM member
+ORDER BY joined_at DESC
+LIMIT 3;
+
+----- 실행 결과 -----
+name    joined_at 
+------  ----------
+임하린  2026-11-21
+장시우  2026-10-05
+윤지아  2026-08-19

@@ -1,0 +1,17 @@
+-- [Q05] INNER JOIN: 대여 중인 책을 누가 빌려갔는지 확인
+SELECT m.name, b.title, r.due_at
+FROM rental r
+INNER JOIN member m ON m.id = r.member_id
+INNER JOIN book b ON b.id = r.book_id
+WHERE r.returned_at IS NULL
+ORDER BY r.due_at;
+
+----- 실행 결과 -----
+name    title          due_at    
+------  -------------  ----------
+이서연  소년이 온다    2026-12-09
+정하준  이기적 유전자  2026-12-12
+강수아  코스모스       2026-12-19
+조은우  데미안         2026-12-24
+박도윤  클린 코드      2026-12-29
+김민준  사피엔스       2027-01-01

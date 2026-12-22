@@ -1,0 +1,15 @@
+-- [Q03] 기본 조회: 아직 반납되지 않은 대여 기록 확인
+SELECT id, member_id, book_id, due_at
+FROM rental
+WHERE returned_at IS NULL
+ORDER BY due_at;
+
+----- 실행 결과 -----
+id  member_id  book_id  due_at    
+--  ---------  -------  ----------
+14  2          1        2026-12-09
+15  5          9        2026-12-12
+17  6          3        2026-12-19
+18  7          10       2026-12-24
+19  3          7        2026-12-29
+20  1          4        2027-01-01

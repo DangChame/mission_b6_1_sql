@@ -1,0 +1,20 @@
+-- [Q13] UPDATE: 예정일이 지났는데 반납 안 된 대여를 연체로 변경하고 확인
+UPDATE rental
+SET status = 'overdue'
+WHERE returned_at IS NULL
+  AND due_at < '2026-12-22';
+
+SELECT id, due_at, status
+FROM rental
+WHERE returned_at IS NULL
+ORDER BY id;
+
+----- 실행 결과 -----
+id  due_at      status 
+--  ----------  -------
+14  2026-12-09  overdue
+15  2026-12-12  overdue
+17  2026-12-19  overdue
+18  2026-12-24  rented 
+19  2026-12-29  rented 
+20  2027-01-01  rented 

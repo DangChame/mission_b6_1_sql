@@ -1,0 +1,11 @@
+-- [Q15] INDEX: 회원별 대여 조회에 인덱스가 쓰이는지 확인
+-- 적용 이유: rental은 계속 쌓이는 테이블이고 member_id로 찾거나 조인하는 일이 많다.
+CREATE INDEX idx_rental_member_id ON rental (member_id);
+
+-- SQLite 전용: EXPLAIN QUERY PLAN
+EXPLAIN QUERY PLAN
+SELECT * FROM rental WHERE member_id = 1;
+
+----- 실행 결과 -----
+QUERY PLAN
+`--SEARCH rental USING INDEX idx_rental_member_id (member_id=?)

@@ -1,0 +1,17 @@
+-- [Q11] 집계: 2번 이상 대여된 인기 도서 확인
+SELECT b.title, COUNT(*) AS rental_count
+FROM rental r
+INNER JOIN book b ON b.id = r.book_id
+GROUP BY b.id, b.title
+HAVING COUNT(*) >= 2
+ORDER BY rental_count DESC, b.id;
+
+----- 실행 결과 -----
+title          rental_count
+-------------  ------------
+소년이 온다    5           
+코스모스       3           
+채식주의자     2           
+사피엔스       2           
+미움받을 용기  2           
+클린 코드      2           

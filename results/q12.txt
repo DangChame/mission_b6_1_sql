@@ -1,0 +1,11 @@
+-- [Q12] 서브쿼리: 대여 기록이 없는 회원 확인
+SELECT id, name
+FROM member
+WHERE id NOT IN (SELECT member_id FROM rental)
+ORDER BY id;
+
+----- 실행 결과 -----
+id  name  
+--  ------
+9   장시우
+10  임하린

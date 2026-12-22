@@ -1,0 +1,21 @@
+-- [Q06] INNER JOIN: 책마다 카테고리 이름을 붙여서 확인
+SELECT b.title, c.name AS category
+FROM book b
+INNER JOIN category c ON c.id = b.category_id
+ORDER BY c.name, b.title;
+
+----- 실행 결과 -----
+title            category
+---------------  --------
+이기적 유전자    과학    
+코스모스         과학    
+82년생 김지영    소설    
+데미안           소설    
+소년이 온다      소설    
+어린 왕자        소설    
+채식주의자       소설    
+미움받을 용기    심리    
+사피엔스         역사    
+총, 균, 쇠       역사    
+정의란 무엇인가  철학    
+클린 코드        컴퓨터  

@@ -1,0 +1,14 @@
+-- [Q08] INNER JOIN: 반납 예정일보다 늦게 반납한 기록 확인
+SELECT m.name, b.title, r.due_at, r.returned_at
+FROM rental r
+INNER JOIN member m ON m.id = r.member_id
+INNER JOIN book b ON b.id = r.book_id
+WHERE r.returned_at > r.due_at
+ORDER BY r.returned_at;
+
+----- 실행 결과 -----
+name    title            due_at      returned_at
+------  ---------------  ----------  -----------
+김민준  미움받을 용기    2026-10-15  2026-10-20 
+이서연  클린 코드        2026-10-29  2026-11-03 
+윤지아  정의란 무엇인가  2026-11-26  2026-12-01 

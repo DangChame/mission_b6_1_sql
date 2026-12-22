@@ -1,0 +1,15 @@
+-- [Q14] DELETE: 대여 기록이 없는 10번 회원을 탈퇴 처리하고 남은 회원 수 확인
+SELECT COUNT(*) AS before_count FROM member;
+
+DELETE FROM member
+WHERE id = 10;
+
+SELECT COUNT(*) AS after_count FROM member;
+
+----- 실행 결과 -----
+before_count
+------------
+10          
+after_count
+-----------
+9          
